@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Braille System - Convert English text to Grade 1 Braille instantly">
+    <meta name="keywords" content="braille, converter, assistive technology, accessibility">
+    <title>Smart Braille System - English to Braille Converter</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header with Logo -->
+    <header class="header-section">
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo-icon" aria-hidden="true">⠃</div>
+                <div class="logo-text">Smart Braille System</div>
+            </div>
+            <p class="tagline">Grade 1 Braille Translation Service</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="card">
+            <div class="card-header text-center">
+                <h1 class="mb-0">English to Braille Converter</h1>
+                <p class="mb-0 mt-2" style="opacity: 0.9;">Convert your text to Grade 1 Braille instantly</p>
+            </div>
+            <div class="card-body">
+                <!-- Input Section -->
+                <div class="mb-4">
+                    <label for="textInput" class="form-label">
+                        Enter English Text:
+                    </label>
+                    <textarea 
+                        id="textInput" 
+                        class="form-control" 
+                        placeholder="Type or paste your English text here..."
+                        aria-label="Text input for Braille conversion"
+                        aria-describedby="inputHelp"
+                    ></textarea>
+                    <div id="inputHelp" class="info-text">
+                        Supports letters (a-z, A-Z), numbers, and basic punctuation. Unsupported characters will be skipped.
+                    </div>
+                </div>
+                
+                <!-- Convert Button -->
+                <div class="text-center mb-4">
+                    <button 
+                        id="convertBtn" 
+                        class="btn btn-primary btn-convert"
+                        aria-label="Convert text to Braille"
+                    >
+                        Convert to Braille
+                    </button>
+                </div>
+                
+                <!-- Output Section -->
+                <div>
+                    <label for="brailleOutput" class="output-label">
+                        Unicode Braille Output:
+                    </label>
+                    <div 
+                        id="brailleOutput" 
+                        class="braille-output"
+                        role="region"
+                        aria-label="Braille translation output"
+                        aria-live="polite"
+                    ></div>
+                    <div class="info-text">
+                        Braille characters are displayed using Unicode Braille patterns (U+2800 to U+283F).
+                    </div>
+                </div>
+
+                <!-- Dot Pattern Output Section -->
+                <div class="mt-4">
+                    <label for="dotPatternOutput" class="output-label">
+                        Dot Pattern Output (for ESP8266):
+                    </label>
+                    <div 
+                        id="dotPatternOutput" 
+                        class="braille-output dot-pattern-output"
+                        role="region"
+                        aria-label="Dot pattern output for ESP8266"
+                        aria-live="polite"
+                    ></div>
+                    <div class="info-text">
+                        Dot pattern format: Each cell shows active dots (1-6), separated by |. Space = 0.
+                    </div>
+                </div>
+
+                <!-- ESP8266 Configuration Section -->
+                <div class="mt-4">
+                    <label for="esp8266IP" class="form-label">
+                        ESP8266 IP Address:
+                    </label>
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="esp8266IP" 
+                            class="form-control" 
+                            placeholder="192.168.1.100"
+                            aria-label="ESP8266 IP address"
+                        >
+                        <button 
+                            id="sendToESPBtn" 
+                            class="btn btn-success"
+                            aria-label="Send dot pattern to ESP8266"
+                            disabled
+                        >
+                            Send to ESP8266
+                        </button>
+                    </div>
+                    <div class="info-text">
+                        Enter your ESP8266 IP address and click "Send to ESP8266" to transmit the dot pattern.
+                    </div>
+                    <div id="espStatus" class="mt-2" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-title">Smart Braille System</div>
+            <div class="footer-info">
+                <p>An assistive technology tool for converting English text to Grade 1 Braille.</p>
+                <p>Designed to support accessibility and inclusion for visually impaired individuals.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#" aria-label="About Smart Braille System">About</a>
+                <a href="#" aria-label="Contact Information">Contact</a>
+                <a href="#" aria-label="Help and Documentation">Help</a>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2026 Smart Braille System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="js/script.js"></script>
+</body>
+</html>
